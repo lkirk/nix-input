@@ -1,7 +1,7 @@
 # TODO: also requires less, git?
 {
   lib,
-  buildPythonPackage,
+  buildPythonApplication,
   hatchling,
 
   pydantic,
@@ -12,7 +12,7 @@ let
   fs = lib.fileset;
   pyproject = lib.importTOML ./pyproject.toml;
 in
-buildPythonPackage {
+buildPythonApplication {
   pname = pyproject.project.name;
   inherit (pyproject.project) version;
   pyproject = true;
